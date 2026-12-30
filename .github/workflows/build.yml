@@ -24,8 +24,11 @@ jobs:
           - os: ubuntu-latest
             artifact_name: Linux
 
-          - os: macos-latest
-            artifact_name: MacOS
+          - os: macos-15
+            artifact_name: MacOS_ARM
+
+          - os: macos-15-intel
+            artifact_name: MacOS_Intel
 
     runs-on: ${{ matrix.os }}
 
@@ -60,37 +63,37 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           cd dist
-          zip -r Tirage_Loto_Linux.zip *
+          zip -r Tirage_Loto_${{ matrix.artifact_name }}.zip *
 
       - name: Windows package
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          Compress-Archive -Path dist\* -DestinationPath Tirage_Loto_Windows.zip
+          Compress-Archive -Path dist\* -DestinationPath Tirage_Loto_${{ matrix.artifact_name }}.zip
 
       - name: MacOS package
         if: runner.os == 'macOS'
         run: |
           cd dist
-          zip -r Tirage_Loto_MacOS.zip *
+          zip -r Tirage_Loto_${{ matrix.artifact_name }}.zip *
 
       - name: Upload Linux
         if: runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
-          name: Tirage_Loto_Linux
-          path: dist/Tirage_Loto_Linux.zip
+          name: Tirage_Loto_${{ matrix.artifact_name }}
+          path: dist/Tirage_Loto_${{ matrix.artifact_name }}.zip
 
       - name: Upload Windows
         if: runner.os == 'Windows'
         uses: actions/upload-artifact@v4
         with:
-          name: Tirage_Loto_Windows
-          path: Tirage_Loto_Windows.zip
+          name: Tirage_Loto_${{ matrix.artifact_name }}
+          path: Tirage_Loto_${{ matrix.artifact_name }}.zip
 
       - name: Upload MacOS
         if: runner.os == 'macOS'
         uses: actions/upload-artifact@v4
         with:
-          name: Tirage_Loto_MacOS
-          path: dist/Tirage_Loto_MacOS.zip
+          name: Tirage_Loto_${{ matrix.artifact_name }}
+          path: dist/Tirage_Loto_${{ matrix.artifact_name }}.zip
