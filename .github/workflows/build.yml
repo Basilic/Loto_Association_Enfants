@@ -50,6 +50,12 @@ jobs:
         run: |
           pyinstaller --clean Tirage_Loto_V2.spec
 
+      - name: macOS signature (ad-hoc)
+        if: runner.os == 'macOS'
+        run: |
+          codesign --force --sign - dist/Tirage_Loto_V2
+          codesign --verify --verbose dist/Tirage_Loto_V2
+
       - name: Linux package
         if: runner.os == 'Linux'
         run: |
